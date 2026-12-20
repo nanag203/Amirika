@@ -6,6 +6,7 @@ import { supabase } from "@/lib/supabase";
 import { useUser } from "@/lib/useUser";
 import { flushPending, pendingCount } from "@/lib/pending";
 import GoalRing from "@/components/GoalRing";
+import CountUp from "@/components/CountUp";
 import { ACTIVITY_TYPES, calcStreak, dateKey, formatDuration, formatKm, formatPace, startOfWeek } from "@/lib/fitness";
 
 function greeting() {
@@ -103,15 +104,15 @@ export default function Dashboard() {
 
       <div className="grid3" style={{ marginBottom: 14 }}>
         <div className="stat">
-          <strong>{stats.todayCalories}</strong>
+          <strong><CountUp value={stats.todayCalories} /></strong>
           <span>kcal today</span>
         </div>
         <div className="stat">
-          <strong>{stats.weekCount}</strong>
+          <strong><CountUp value={stats.weekCount} /></strong>
           <span>this week</span>
         </div>
         <div className="stat">
-          <strong>{stats.allKm.toFixed(0)}</strong>
+          <strong><CountUp value={stats.allKm} /></strong>
           <span>km / 90 days</span>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import "./globals.css";
 import Nav from "@/components/Nav";
 import SWRegister from "@/components/SWRegister";
+import SmoothScroll from "@/components/SmoothScroll";
 
 export const metadata = {
   title: "Amirika — Free fitness for everyone",
@@ -23,6 +24,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body>
         <SWRegister />
+        <SmoothScroll />
         <main className="shell">{children}</main>
         <Nav />
       </body>
